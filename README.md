@@ -1,5 +1,6 @@
 # BriefReady
 
+
 BriefReady turns scattered client notes into a reviewable project brief. It combines deterministic extraction with optional Gemini analysis, keeps unknown details marked **To be confirmed**, and stores projects locally in SQLite.
 
 ## Stack
@@ -40,3 +41,4 @@ Create a project from client notes → review/edit extracted items → answer fo
 ## Configuration
 
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `backend/.env`. Set `VITE_API_URL` if the API is not at `http://localhost:5000`.
+
