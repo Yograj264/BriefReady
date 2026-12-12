@@ -13,8 +13,9 @@ from pydantic import BaseModel, ValidationError, field_validator
 
 load_dotenv()
 app = Flask(__name__)
-CORS(app)
-DB_PATH = Path(__file__).with_name("briefready.db")
+frontend_origin = os.getenv("FRONTEND_URL", "*").strip() or "*"
+CORS(app, resources={r"/api/*": {"origins": frontend_origin}})
+DB_PATH = Path(os.getenv("DATABASE_PATH", str(Path(__file__).with_name("briefready.db")))).expanduser()
 UNKNOWN = "To be confirmed"
 
 
@@ -37,6 +38,7 @@ def db():
 
 
 def init_db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with db() as con:
         con.execute("""CREATE TABLE IF NOT EXISTS projects (
             id TEXT PRIMARY KEY, name TEXT NOT NULL, raw_text TEXT NOT NULL,

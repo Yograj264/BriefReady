@@ -16,7 +16,7 @@ BriefReady turns scattered client notes into a reviewable project brief. It comb
 
 Requirements: Node.js 18+ and Python 3.10+.
 
-1. Backend: `cd backend`, create a virtual environment, install `pip install -r requirements.txt`, then copy `.env.example` to `.env` and optionally add `GEMINI_API_KEY`.
+1. Backend: `cd backend`, create a virtual environment, install `pip install -r requirements.txt`, then optionally create `.env` and add `GEMINI_API_KEY`.
 2. Start the API with `python run.py` (default `http://localhost:5000`).
 3. Frontend: in another terminal, `cd frontend`, run `npm install` then `npm run dev`.
 
@@ -41,4 +41,10 @@ Create a project from client notes → review/edit extracted items → answer fo
 ## Configuration
 
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `backend/.env`. Set `VITE_API_URL` if the API is not at `http://localhost:5000`.
+
+## Deploy the backend on Render
+
+The repository includes a `render.yaml` Blueprint for the Flask API. In Render, create a new Blueprint instance from this repository and set `FRONTEND_URL` to the deployed Vercel origin. Add `GEMINI_API_KEY` only if Gemini analysis is needed. The API health check is `/api/health`.
+
+Render's default filesystem is ephemeral. For persistent SQLite data, attach a persistent disk mounted at `/var/data` and set `DATABASE_PATH=/var/data/briefready.db` in the service environment. Without that disk, local database changes can be lost on restart or redeploy. For a multi-instance production app, use a managed database instead of SQLite.
 
