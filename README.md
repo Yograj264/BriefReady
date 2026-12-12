@@ -46,5 +46,5 @@ Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `backend/.env`. Set `VITE_
 
 The repository includes a `render.yaml` Blueprint for the Flask API. In Render, create a new Blueprint instance from this repository and set `FRONTEND_URL` to the deployed Vercel origin. Add `GEMINI_API_KEY` only if Gemini analysis is needed. The API health check is `/api/health`.
 
-Render's default filesystem is ephemeral. For persistent SQLite data, attach a persistent disk mounted at `/var/data` and set `DATABASE_PATH=/var/data/briefready.db` in the service environment. Without that disk, local database changes can be lost on restart or redeploy. For a multi-instance production app, use a managed database instead of SQLite.
+Render's default filesystem is ephemeral. The Free web-service plan cannot attach a persistent disk, so SQLite data can be lost when the service spins down, restarts, or redeploys. A paid service can use a persistent disk mounted at `/var/data` with `DATABASE_PATH=/var/data/briefready.db`. For a multi-instance production app, use a managed database instead of SQLite.
 
